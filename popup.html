@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Автокорректор</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <img src="icons/icon32.png" alt="" width="28" height="28">
+    <div class="head-title">
+      <h1>Автокорректор</h1>
+      <span id="statusHint" class="hint-line">работает во всех полях сайтов</span>
+    </div>
+    <label class="switch" title="Включить/выключить">
+      <input type="checkbox" id="master">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section class="toggles" id="toggles">
+    <label class="row">
+      <span>Исправлять опечатки (рус/англ)</span>
+      <input type="checkbox" id="fixTypos" class="mini">
+      <span class="slider mini"></span>
+    </label>
+    <label class="row">
+      <span>Заглавная в начале предложения</span>
+      <input type="checkbox" id="capitalize" class="mini">
+      <span class="slider mini"></span>
+    </label>
+    <label class="row">
+      <span>Точка по двойному пробелу</span>
+      <input type="checkbox" id="doubleSpacePeriod" class="mini">
+      <span class="slider mini"></span>
+    </label>
+  </section>
+
+  <section class="block">
+    <h2>Свои автозамены</h2>
+    <p class="hint">Например: <b>спс</b> → <b>спасибо</b>. Ключ — одно слово без пробелов.</p>
+    <div class="add-row">
+      <input type="text" id="repFrom" placeholder="ошибка" autocomplete="off" spellcheck="false">
+      <span class="arrow">→</span>
+      <input type="text" id="repTo" placeholder="правильно" autocomplete="off" spellcheck="false">
+      <button id="repAdd" class="btn">Добавить</button>
+    </div>
+    <ul id="repList" class="list"></ul>
+    <p class="empty" id="repEmpty">Своих автозамен пока нет</p>
+  </section>
+
+  <section class="block">
+    <h2>Слова-исключения</h2>
+    <p class="hint">Эти слова никогда не исправляются (например, ники и сленг).</p>
+    <div class="add-row">
+      <input type="text" id="excInput" placeholder="например: тевирп" autocomplete="off" spellcheck="false">
+      <button id="excAdd" class="btn">Добавить</button>
+    </div>
+    <ul id="excList" class="list"></ul>
+    <p class="empty" id="excEmpty">Исключений пока нет</p>
+  </section>
+
+  <footer>Изменения сохраняются сразу и применяются мгновенно — во всех открытых вкладках.</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
